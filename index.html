@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
         /* Paleta Rojo, Negro y Dorado */
         :root {
@@ -81,12 +81,6 @@
             filter: drop-shadow(0 2px 12px rgba(245, 208, 97, 0.2));
         }
 
-        .crimson-text {
-            background: linear-gradient(135deg, #ff758f 0%, #e11d48 55%, #9f1239 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
         /* Glassmorphism Oscuro con borde rojo/dorado */
         .glass-card {
             background: rgba(14, 10, 12, 0.72);
@@ -94,17 +88,6 @@
             -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(225, 29, 72, 0.28);
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(245, 208, 97, 0.12);
-        }
-
-        .stat-box {
-            background: linear-gradient(145deg, rgba(30, 12, 16, 0.85), rgba(10, 8, 10, 0.95));
-            border: 1px solid rgba(225, 29, 72, 0.25);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-        .stat-box:hover {
-            transform: translateY(-3px);
-            border-color: rgba(245, 208, 97, 0.55);
-            box-shadow: 0 10px 25px rgba(225, 29, 72, 0.2);
         }
 
         /* Botón principal Rojo & Dorado */
@@ -183,12 +166,6 @@
             }
         }
 
-        /* Barra de progreso gamer */
-        .progress-bar-fill {
-            background: linear-gradient(90deg, #e11d48 0%, #f5d061 100%);
-            box-shadow: 0 0 10px rgba(225, 29, 72, 0.5);
-        }
-
         /* Animación de entrada */
         .fade-in-up {
             animation: fadeInUp 0.9s ease-out forwards;
@@ -222,8 +199,8 @@
         .envelope-wrapper {
             position: relative;
             width: 100%;
-            max-width: 440px;
-            aspect-ratio: 16 / 10.5;
+            max-width: 460px;
+            aspect-ratio: 16 / 10.8;
             perspective: 1400px;
             cursor: pointer;
             filter: drop-shadow(0 28px 55px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 35px rgba(225, 29, 72, 0.28));
@@ -235,6 +212,18 @@
         .envelope-wrapper.opened {
             cursor: default;
             transform: translateY(10px) scale(0.98);
+        }
+        .envelope-wrapper.locked {
+            cursor: not-allowed;
+        }
+        .envelope-wrapper.shake {
+            animation: envelopeShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+        @keyframes envelopeShake {
+            10%, 90% { transform: translateX(-4px) rotate(-0.6deg); }
+            20%, 80% { transform: translateX(6px) rotate(0.8deg); }
+            30%, 50%, 70% { transform: translateX(-8px) rotate(-1deg); }
+            40%, 60% { transform: translateX(8px) rotate(1deg); }
         }
 
         .envelope-base {
@@ -351,6 +340,108 @@
             pointer-events: none;
         }
 
+        /* Pegatinas, cinta washi y sello postal del sobre */
+        .envelope-float {
+            animation: envelopeFloat 4.2s ease-in-out infinite;
+        }
+        .envelope-wrapper.opened .envelope-float {
+            animation: none;
+        }
+        @keyframes envelopeFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .sticker-badge {
+            position: absolute;
+            z-index: 8;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.26rem 0.62rem;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #fffaf0 0%, #f5e6c4 100%);
+            color: #2b070e;
+            border: 2px solid #ffffff;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), 0 0 0 1.5px rgba(245, 208, 97, 0.65);
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .sticker-artist {
+            background: linear-gradient(135deg, #ffe4ec 0%, #fff6d6 100%);
+            color: #6b0f2b;
+        }
+
+        .sticker-emoji {
+            position: absolute;
+            z-index: 8;
+            width: 2.35rem;
+            height: 2.35rem;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #260a10 0%, #0d0709 100%);
+            border: 2px solid #ffffff;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6), 0 0 12px rgba(245, 208, 97, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .washi-tape {
+            position: absolute;
+            z-index: 9;
+            width: 6.2rem;
+            height: 1.35rem;
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(225, 29, 72, 0.92),
+                rgba(225, 29, 72, 0.92) 8px,
+                rgba(245, 208, 97, 0.95) 8px,
+                rgba(245, 208, 97, 0.95) 14px
+            );
+            border-top: 1px dashed rgba(255, 250, 240, 0.85);
+            border-bottom: 1px dashed rgba(255, 250, 240, 0.85);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+            pointer-events: none;
+        }
+
+        .postage-stamp {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.85rem;
+            z-index: 6;
+            padding: 0.3rem 0.5rem;
+            border-radius: 0.45rem;
+            background: rgba(255, 248, 225, 0.95);
+            color: #881337;
+            border: 2px dashed #d49424;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            font-family: 'Cinzel', serif;
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            line-height: 1.05;
+            text-align: center;
+            transform: rotate(7deg);
+            pointer-events: none;
+        }
+
+        .envelope-wrapper.opened .sticker-badge,
+        .envelope-wrapper.opened .sticker-emoji,
+        .envelope-wrapper.opened .washi-tape,
+        .envelope-wrapper.opened .postage-stamp {
+            opacity: 0;
+            transform: scale(0.75);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
         /* Ocultar suavemente el contenido principal hasta abrir */
         #main-content {
             transition: opacity 1s ease, transform 1s ease;
@@ -377,36 +468,77 @@
         </div>
 
         <div id="envelope-wrapper" class="envelope-wrapper" role="button" tabindex="0" aria-label="Toca el sello para abrir tu carta">
-            <div class="envelope-base">
-                <!-- Carta interior brillante -->
-                <div class="envelope-letter">
-                    <span class="text-2xl sm:text-3xl mb-1">❤️🌽</span>
-                    <p class="font-script text-2xl sm:text-3xl text-rose-700 leading-none">¡Feliz Año Nuevo 2027!</p>
-                    <p class="text-[11px] sm:text-xs text-amber-900/80 font-semibold tracking-wider uppercase mt-2">
-                        Hecho con todo mi cariño
-                    </p>
+            <div class="envelope-float w-full h-full relative">
+                <!-- Cinta washi tape superior -->
+                <div class="washi-tape -top-2.5 left-5 -rotate-12"></div>
+
+                <!-- Pegatinas estilo sticker (artistas favoritos, shooters, postres, gatitos y maíz) -->
+                <div class="sticker-badge sticker-artist -top-4 left-24 -rotate-3">
+                    <span>🦋</span> Karol G &bull; MSB
+                </div>
+                <div class="sticker-badge -top-3.5 right-6 rotate-6">
+                    <span>🎯</span> ACE &bull; 2027
+                </div>
+                <div class="sticker-badge sticker-artist -left-8 top-1/2 -translate-y-1/2 -rotate-12">
+                    <span>🎤</span> Khea Vibes
+                </div>
+                <div class="sticker-emoji -left-4 top-5 -rotate-12">🐱</div>
+                <div class="sticker-emoji -right-4 bottom-8 rotate-12">🌮</div>
+                <div class="sticker-badge -bottom-3.5 left-4 -rotate-3">
+                    <span>🍰</span> Dulce &amp; GG
+                </div>
+                <div class="sticker-badge sticker-artist -bottom-4 left-1/2 -translate-x-1/2 rotate-2">
+                    <span>🌅</span> Provenza &bull; Bichota
+                </div>
+                <div class="sticker-badge -bottom-3.5 right-4 rotate-3">
+                    <span>🌽</span> Maíz VIP
                 </div>
 
-                <!-- Solapas frontales -->
-                <div class="envelope-front-left"></div>
-                <div class="envelope-front-right"></div>
-                <div class="envelope-front-bottom"></div>
+                <div class="envelope-base">
+                    <!-- Sello postal 2027 -->
+                    <div class="postage-stamp">
+                        AIR MAIL<br><span class="text-amber-700">2027</span>
+                    </div>
 
-                <!-- Solapa superior que se abre -->
-                <div class="envelope-flap"></div>
+                    <!-- Carta interior brillante -->
+                    <div class="envelope-letter">
+                        <span class="text-2xl sm:text-3xl mb-1">❤️🌽</span>
+                        <p class="font-script text-2xl sm:text-3xl text-rose-700 leading-none">¡Feliz Año Nuevo 2027!</p>
+                        <p class="text-[11px] sm:text-xs text-amber-900/80 font-semibold tracking-wider uppercase mt-2">
+                            Hecho con todo mi cariño
+                        </p>
+                    </div>
 
-                <!-- Sello circular de cera rojo/dorado -->
-                <div class="wax-seal">
-                    <span class="text-xl sm:text-2xl leading-none">🌽</span>
-                    <span class="text-xs leading-none -mt-0.5">❤️</span>
+                    <!-- Solapas frontales -->
+                    <div class="envelope-front-left"></div>
+                    <div class="envelope-front-right"></div>
+                    <div class="envelope-front-bottom"></div>
+
+                    <!-- Solapa superior que se abre -->
+                    <div class="envelope-flap"></div>
+
+                    <!-- Sello circular de cera rojo/dorado -->
+                    <div class="wax-seal">
+                        <span class="text-xl sm:text-2xl leading-none">🌽</span>
+                        <span class="text-xs leading-none -mt-0.5">❤️</span>
+                    </div>
                 </div>
             </div>
         </div>
 
         <div class="mt-9 text-center space-y-2">
-            <p class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-black/60 border border-rose-500/45 text-amber-100 text-sm sm:text-base font-medium shadow-lg animate-pulse">
+            <p id="envelope-status-badge" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-black/60 border border-rose-500/45 text-amber-100 text-sm sm:text-base font-medium shadow-lg animate-pulse">
                 Toca el sello para abrir tu carta ✨
             </p>
+            <p id="merida-lock-notice" class="text-xs sm:text-sm text-amber-200/90 font-medium hidden">
+                🔒 Bloqueado hasta las 11:00 PM en Mérida, Yucatán (UTC-6)
+            </p>
+            <div id="merida-countdown" class="inline-flex flex-wrap items-center justify-center gap-2 text-xs text-rose-200/90 hidden">
+                <span class="px-2.5 py-1 rounded-md bg-black/70 border border-amber-400/35 font-mono">--d</span>
+                <span class="px-2.5 py-1 rounded-md bg-black/70 border border-amber-400/35 font-mono">--h</span>
+                <span class="px-2.5 py-1 rounded-md bg-black/70 border border-amber-400/35 font-mono">--m</span>
+                <span class="px-2.5 py-1 rounded-md bg-black/70 border border-amber-400/35 font-mono">--s</span>
+            </div>
         </div>
     </div>
 
@@ -458,7 +590,7 @@
                     </p>
 
                     <p>
-                        Gracias por estos "100 años" de amistad, por cada risa, por la confianza total de contarnos todo y por estar siempre. Que este <strong class="text-amber-300 font-semibold">2027</strong> nos regale mucha paz, salud, éxitos para  emprendimient y miles de millones de momentos felice. te quiero c: tonta maiz
+                        Gracias por estos "100 años" de amistad, por cada risa, por la confianza total de contarnos todo y por estar siempre. Que este <strong class="text-amber-300 font-semibold">2027</strong> nos regale mucha paz, salud, éxitos para tu emprendimiento y miles de millones de momentos felices. te quiero c: tonta maiz
                     </p>
 
                     <p class="pt-4 text-right">
@@ -471,42 +603,41 @@
 
         <!-- Canción dedicada destacada: Mañana Será Bonito -->
         <section class="glass-card rounded-3xl p-8 sm:p-12 text-center space-y-6">
-                <div class="mt-2 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-rose-950/80 via-black/90 to-rose-950/60 border border-amber-400/50 shadow-[0_12px_32px_rgba(225,29,72,0.22)] space-y-4">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-200 text-[11px] font-bold tracking-widest uppercase">
-                        <span>💌</span> Canción dedicada para ti
-                    </div>
-                    <h3 class="font-serif-title text-xl sm:text-2xl font-bold gold-text">
-                        Karol G &ndash; &ldquo;Mañana Será Bonito&rdquo;
-                    </h3>
-                    <p class="text-slate-200 text-sm sm:text-base italic font-light leading-relaxed max-w-md mx-auto">
-                        &ldquo;No tienes que tenerlo todo resuelto hoy; solo un día a la vez.&rdquo;
-                    </p>
-                    <div class="pt-2">
-                        <a href="https://www.youtube.com/watch?v=LDgWAJLb-Dw" target="_blank" rel="noopener noreferrer" class="btn-crimson inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base">
-                            <span>▶</span> Escuchar en el iutubes UwU
-                            
-                        </a>
-                    </div>
+            <div class="mt-2 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-rose-950/80 via-black/90 to-rose-950/60 border border-amber-400/50 shadow-[0_12px_32px_rgba(225,29,72,0.22)] space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-200 text-[11px] font-bold tracking-widest uppercase">
+                    <span>💌</span> Canción dedicada para ti
                 </div>
-
-                <!-- Alternativas suaves / alegres -->
-                <div class="pt-2 space-y-3">
-                    <p class="text-xs text-slate-400 tracking-wide uppercase">
-                        otras cancionzitas UwU pa ti :
-                    </p>
-                    <div class="flex flex-wrap items-center justify-center gap-3">
-                        <a href="https://www.youtube.com/watch?v=z6bMQeOk8uE" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/70 border border-rose-500/40 hover:border-amber-300/70 text-rose-100 hover:text-amber-200 text-xs sm:text-sm transition-all">
-                            <span>🫶</span> BTS &ndash;  esta bonita c: abrazitos pequeño uwu
-                        </a>
-                        <a href="https://www.youtube.com/watch?v=OcMu5JA5SIo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/70 border border-rose-500/40 hover:border-amber-300/70 text-rose-100 hover:text-amber-200 text-xs sm:text-sm transition-all">
-                            <span>🌅</span> Karol G &ndash; Provenza :V no le entendi pero suena bonito  hahahaha c:
-                        </a>
-                    </div>
-                </div>
-
-                <p class="text-xs sm:text-sm text-slate-400 line-through pt-3">
-                    Paulo Londra (vetado, obviamente XD) &ndash; la pe causa...
+                <h3 class="font-serif-title text-xl sm:text-2xl font-bold gold-text">
+                    Karol G &ndash; &ldquo;Mañana Será Bonito&rdquo;
+                </h3>
+                <p class="text-slate-200 text-sm sm:text-base italic font-light leading-relaxed max-w-md mx-auto">
+                    &ldquo;No tienes que tenerlo todo resuelto hoy; solo un día a la vez.&rdquo;
                 </p>
+                <div class="pt-2">
+                    <a href="https://www.youtube.com/watch?v=LDgWAJLb-Dw" target="_blank" rel="noopener noreferrer" class="btn-crimson inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base">
+                        <span>▶</span> Escuchar en el iutubes UwU
+                    </a>
+                </div>
+            </div>
+
+            <!-- Alternativas suaves / alegres -->
+            <div class="pt-2 space-y-3">
+                <p class="text-xs text-slate-400 tracking-wide uppercase">
+                    otras cancionzitas UwU pa ti :
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <a href="https://www.youtube.com/watch?v=z6bMQeOk8uE" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/70 border border-rose-500/40 hover:border-amber-300/70 text-rose-100 hover:text-amber-200 text-xs sm:text-sm transition-all">
+                        <span>🫶</span> BTS &ndash; esta bonita c: abrazitos pequeño uwu
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=OcMu5JA5SIo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/70 border border-rose-500/40 hover:border-amber-300/70 text-rose-100 hover:text-amber-200 text-xs sm:text-sm transition-all">
+                        <span>🌅</span> Karol G &ndash; Provenza :V no le entendi pero suena bonito hahahaha c:
+                    </a>
+                </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-400 line-through pt-3">
+                Paulo Londra (vetado, obviamente XD) &ndash; la pe causa...
+            </p>
         </section>
 
         <!-- =========================================================
@@ -543,7 +674,7 @@
                     <div class="bg-black/60 border border-rose-500/35 rounded-2xl p-4 space-y-1">
                         <span class="text-2xl">🥇</span>
                         <div class="text-amber-300 font-serif-title font-bold text-lg">Todo saldrá bien</div>
-                        <p class="text-xs text-slate-300">eres la top 1  eres increible  c:</p>
+                        <p class="text-xs text-slate-300">eres la top 1 eres increible c:</p>
                     </div>
                 </div>
 
@@ -568,8 +699,7 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                
-                <!-- Tarjeta 1: Deja de fumar -->
+                <!-- Tarjeta 1 -->
                 <div class="flip-card h-56" onclick="this.classList.toggle('flipped')">
                     <div class="flip-card-inner">
                         <div class="flip-card-front glass-card flex flex-col items-center justify-center p-6 text-center hover:border-amber-300/60 transition-colors">
@@ -585,7 +715,7 @@
                     </div>
                 </div>
 
-                <!-- Tarjeta 2: Tu emprendimiento -->
+                <!-- Tarjeta 2 -->
                 <div class="flip-card h-56" onclick="this.classList.toggle('flipped')">
                     <div class="flip-card-inner">
                         <div class="flip-card-front glass-card flex flex-col items-center justify-center p-6 text-center hover:border-amber-300/60 transition-colors">
@@ -595,13 +725,13 @@
                         </div>
                         <div class="flip-card-back bg-gradient-to-br from-rose-950 via-black to-rose-900 border-2 border-amber-300/60 flex flex-col items-center justify-center p-6 text-center shadow-xl">
                             <p class="text-base text-amber-50 leading-relaxed font-medium">
-                                "das al 1000% en tu  tienda , sé que todo lo que hagas te va a ir increíble c: eres pro pero recuerda  tratar de descanar siempre y  ver tu salud y dormir bien.."
+                                "das al 1000% en tu tienda , sé que todo lo que hagas te va a ir increíble c: eres pro pero recuerda tratar de descansar siempre y ver tu salud y dormir bien.."
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Tarjeta 3: Las manitos -->
+                <!-- Tarjeta 3 -->
                 <div class="flip-card h-56" onclick="this.classList.toggle('flipped')">
                     <div class="flip-card-inner">
                         <div class="flip-card-front glass-card flex flex-col items-center justify-center p-6 text-center hover:border-amber-300/60 transition-colors">
@@ -617,7 +747,7 @@
                     </div>
                 </div>
 
-                <!-- Tarjeta 4: 42 km en bici -->
+                <!-- Tarjeta 4 -->
                 <div class="flip-card h-56" onclick="this.classList.toggle('flipped')">
                     <div class="flip-card-inner">
                         <div class="flip-card-front glass-card flex flex-col items-center justify-center p-6 text-center hover:border-amber-300/60 transition-colors">
@@ -633,7 +763,7 @@
                     </div>
                 </div>
 
-                <!-- Tarjeta 5: Récord de huevo duro -->
+                <!-- Tarjeta 5 -->
                 <div class="flip-card h-56" onclick="this.classList.toggle('flipped')">
                     <div class="flip-card-inner">
                         <div class="flip-card-front glass-card flex flex-col items-center justify-center p-6 text-center hover:border-amber-300/60 transition-colors">
@@ -649,7 +779,7 @@
                     </div>
                 </div>
 
-                <!-- Tarjeta 6: Confiar siempre -->
+                <!-- Tarjeta 6 -->
                 <div class="flip-card h-56" onclick="this.classList.toggle('flipped')">
                     <div class="flip-card-inner">
                         <div class="flip-card-front glass-card flex flex-col items-center justify-center p-6 text-center hover:border-amber-300/60 transition-colors">
@@ -659,12 +789,11 @@
                         </div>
                         <div class="flip-card-back bg-gradient-to-br from-rose-950 via-black to-rose-900 border-2 border-amber-300/60 flex flex-col items-center justify-center p-6 text-center shadow-xl">
                             <p class="text-base text-amber-50 leading-relaxed font-medium">
-                                "Tómate tu tiempo para sanar a tu ritmo. Aquí siempre tienes un ikki  si quieres hacer algo c:ver series o  lo que sea para reírnos un rato. y salir de  tu rutina"
+                                "Tómate tu tiempo para sanar a tu ritmo. Aquí siempre tienes un ikki si quieres hacer algo c:ver series o lo que sea para reírnos un rato. y salir de tu rutina"
                             </p>
                         </div>
                     </div>
                 </div>
-
             </div>
         </section>
 
@@ -683,10 +812,10 @@
             </div>
 
             <form id="wish-form" class="max-w-lg mx-auto space-y-4">
-                <input 
-                    type="text" 
-                    id="wish-input" 
-                    placeholder="Escribe tu deseo para el 2027 aquí..." 
+                <input
+                    type="text"
+                    id="wish-input"
+                    placeholder="Escribe tu deseo para el 2027 aquí..."
                     maxlength="80"
                     required
                     class="w-full px-5 py-3.5 rounded-full bg-black/70 border border-rose-500/40 text-white placeholder-slate-400 focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-300/20 text-center"
@@ -726,7 +855,7 @@
     </main>
 
     <!-- =========================================================
-         JAVASCRIPT: ESTRELLAS, FUEGOS ARTIFICIALES, CONTADOR Y LINTERNAS
+         JAVASCRIPT: ESTRELLAS, FUEGOS ARTIFICIALES, SOBRE Y LINTERNAS
          ========================================================= -->
     <script>
         /* 1. ESTRELLAS Y CHISPAS EN EL FONDO */
@@ -827,52 +956,108 @@
             launchFirework(e.clientX, e.clientY);
         });
 
-        const celebrateBtn = document.getElementById('celebrate-btn');
-        if (celebrateBtn) {
-            celebrateBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                for (let i = 0; i < 8; i++) {
-                    setTimeout(() => {
-                        const x = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
-                        const y = Math.random() * canvas.height * 0.5 + canvas.height * 0.1;
-                        launchFirework(x, y);
-                    }, i * 210);
-                }
-            });
-        }
-
-        window.addEventListener('load', () => {
-            setTimeout(() => launchFirework(canvas.width * 0.25, canvas.height * 0.28), 350);
-            setTimeout(() => launchFirework(canvas.width * 0.75, canvas.height * 0.25), 750);
-        });
-
-        /* 2.5 LÓGICA DEL SOBRE INTERACTIVO DE BIENVENIDA */
+        /* 2.5 LÓGICA DEL SOBRE INTERACTIVO DE BIENVENIDA + BLOQUEO MÉRIDA */
         const envelopeOverlay = document.getElementById('envelope-overlay');
         const envelopeWrapper = document.getElementById('envelope-wrapper');
         const mainContent = document.getElementById('main-content');
         const reopenEnvelopeBtn = document.getElementById('reopen-envelope-btn');
+        const envelopeStatusBadge = document.getElementById('envelope-status-badge');
+        const meridaLockNotice = document.getElementById('merida-lock-notice');
+        const meridaCountdown = document.getElementById('merida-countdown');
+
+        // 31 de diciembre de 2026, 23:00 CST (Mérida, Yucatán, UTC-6) === 2027-01-01T05:00:00Z.
+        // Nota: al ser un HTML estático sin servidor, la comprobación depende del reloj del cliente
+        // y puede eludirse si alguien adelanta manualmente la fecha/hora de su dispositivo.
+        const MERIDA_UNLOCK_UTC_MS = Date.parse('2027-01-01T05:00:00Z');
         let isEnvelopeOpened = false;
+        let wasLockedPreviously = !isMeridaUnlocked();
+        let shakeTimeout = null;
+
+        function isMeridaUnlocked() {
+            return Date.now() >= MERIDA_UNLOCK_UTC_MS;
+        }
+
+        function triggerLockedShake() {
+            envelopeWrapper.classList.remove('shake');
+            void envelopeWrapper.offsetWidth;
+            envelopeWrapper.classList.add('shake');
+            if (shakeTimeout) clearTimeout(shakeTimeout);
+            shakeTimeout = setTimeout(() => {
+                envelopeWrapper.classList.remove('shake');
+            }, 480);
+        }
+
+        function triggerUnlockCelebration() {
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
+                    const y = Math.random() * canvas.height * 0.5 + canvas.height * 0.1;
+                    launchFirework(x, y);
+                }, i * 170);
+            }
+        }
+
+        function updateMeridaLockUI() {
+            const unlocked = isMeridaUnlocked();
+            const remaining = Math.max(0, MERIDA_UNLOCK_UTC_MS - Date.now());
+
+            if (unlocked) {
+                if (wasLockedPreviously) {
+                    wasLockedPreviously = false;
+                    triggerUnlockCelebration();
+                }
+                envelopeWrapper.classList.remove('locked');
+                envelopeWrapper.setAttribute('aria-disabled', 'false');
+                meridaLockNotice.classList.add('hidden');
+                meridaCountdown.classList.add('hidden');
+                if (!isEnvelopeOpened) {
+                    envelopeStatusBadge.textContent = 'Toca el sello para abrir tu carta ✨';
+                    mainContent.classList.add('pre-open');
+                    mainContent.setAttribute('aria-hidden', 'true');
+                }
+                return;
+            }
+
+            wasLockedPreviously = true;
+            envelopeWrapper.classList.add('locked');
+            envelopeWrapper.setAttribute('aria-disabled', 'true');
+            envelopeStatusBadge.textContent = 'Carta sellada hasta las 11:00 PM (Mérida) 🔒';
+            meridaLockNotice.classList.remove('hidden');
+            meridaCountdown.classList.remove('hidden');
+            mainContent.classList.add('pre-open');
+            mainContent.setAttribute('aria-hidden', 'true');
+
+            const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((remaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+
+            meridaCountdown.innerHTML = `
+                <span class="px-2.5 py-1 rounded-md bg-black/70 border border-amber-400/35 font-mono">${String(days).padStart(2, '0')}d</span>
+                <span class="px-2.5 py-1 rounded-md bg-black/70 border border-amber-400/35 font-mono">${String(hours).padStart(2, '0')}h</span>
+                <span class="px-2.5 py-1 rounded-md bg-black/70 border border-amber-400/35 font-mono">${String(minutes).padStart(2, '0')}m</span>
+                <span class="px-2.5 py-1 rounded-md bg-black/70 border border-amber-400/35 font-mono">${String(seconds).padStart(2, '0')}s</span>
+            `;
+        }
 
         function openEnvelope() {
+            if (!isMeridaUnlocked()) {
+                updateMeridaLockUI();
+                triggerLockedShake();
+                return;
+            }
             if (isEnvelopeOpened) return;
             isEnvelopeOpened = true;
             envelopeWrapper.classList.add('opened');
 
-            // Destello inicial de fuegos artificiales al romper el sello
             setTimeout(() => {
-                for (let i = 0; i < 6; i++) {
-                    setTimeout(() => {
-                        const x = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
-                        const y = Math.random() * canvas.height * 0.45 + canvas.height * 0.1;
-                        launchFirework(x, y);
-                    }, i * 180);
-                }
+                triggerUnlockCelebration();
             }, 380);
 
-            // Desvanecer el sobre y revelar la página completa
             setTimeout(() => {
                 envelopeOverlay.classList.add('hidden-overlay');
                 mainContent.classList.remove('pre-open');
+                mainContent.removeAttribute('aria-hidden');
                 reopenEnvelopeBtn.classList.remove('opacity-0', 'pointer-events-none');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }, 1350);
@@ -883,6 +1068,8 @@
             envelopeWrapper.classList.remove('opened');
             reopenEnvelopeBtn.classList.add('opacity-0', 'pointer-events-none');
             mainContent.classList.add('pre-open');
+            mainContent.setAttribute('aria-hidden', 'true');
+            updateMeridaLockUI();
             envelopeOverlay.classList.remove('hidden-overlay');
         }
 
@@ -901,42 +1088,10 @@
             resetEnvelope();
         });
 
-        /* 3. CUENTA REGRESIVA EN TIEMPO REAL HACIA EL 1 DE ENERO DE 2027 */
-        function updateCountdown() {
-            const targetDate = new Date('January 1, 2027 00:00:00').getTime();
-            const now = new Date().getTime();
-            const diff = targetDate - now;
+        updateMeridaLockUI();
+        setInterval(updateMeridaLockUI, 1000);
 
-            const countdownGrid = document.getElementById('countdown-grid');
-            const countdownTitle = document.getElementById('countdown-title');
-            const newYearMessage = document.getElementById('new-year-message');
-
-            if (diff <= 0) {
-                if (countdownGrid) countdownGrid.classList.add('hidden');
-                if (countdownTitle) countdownTitle.textContent = '¡Feliz Año Nuevo 2027!';
-                if (newYearMessage) newYearMessage.classList.remove('hidden');
-                return;
-            }
-
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-            const daysEl = document.getElementById('days');
-            const hoursEl = document.getElementById('hours');
-            const minutesEl = document.getElementById('minutes');
-            const secondsEl = document.getElementById('seconds');
-
-            if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
-            if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
-            if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
-            if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
-        }
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-
-        /* 4. LANZADOR DE DESEOS (LINTERNAS ROJAS Y DORADAS) */
+        /* 3. LANZADOR DE DESEOS (LINTERNAS ROJAS Y DORADAS) */
         const wishForm = document.getElementById('wish-form');
         const wishInput = document.getElementById('wish-input');
         const wishFeedback = document.getElementById('wish-feedback');
